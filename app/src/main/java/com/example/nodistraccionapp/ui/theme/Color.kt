@@ -1,0 +1,71 @@
+package com.example.nodistraccionapp.ui.theme
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+// Verde vivo como identidad, lima como acento y coral solo para lo bloqueado o urgente.
+
+val EsquemaClaro = lightColorScheme(
+    primary = Color(0xFF006C4C),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF7DF8C3),
+    onPrimaryContainer = Color(0xFF002115),
+    secondary = Color(0xFF3B6653),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFBDEDD4),
+    onSecondaryContainer = Color(0xFF062014),
+    tertiary = Color(0xFF566500),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFD9ED6B),
+    onTertiaryContainer = Color(0xFF181E00),
+    error = Color(0xFFB3361B),
+    onError = Color.White,
+    errorContainer = Color(0xFFFFDAD1),
+    onErrorContainer = Color(0xFF4A0F02),
+    background = Color(0xFFEEF8F2),
+    onBackground = Color(0xFF131E19),
+    surface = Color(0xFFEEF8F2),
+    onSurface = Color(0xFF131E19),
+    onSurfaceVariant = Color(0xFF44554D),
+    surfaceVariant = Color(0xFFD8E6DE),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFF7FDF9),
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color(0xFFE2F0E8),
+    surfaceContainerHighest = Color(0xFFD8E6DE),
+    outline = Color(0xFF6F8077),
+    outlineVariant = Color(0xFFC6D6CD),
+)
+
+val EsquemaOscuro = darkColorScheme(
+    primary = Color(0xFF5FDBA8),
+    onPrimary = Color(0xFF003826),
+    primaryContainer = Color(0xFF005239),
+    onPrimaryContainer = Color(0xFF8BFACB),
+    secondary = Color(0xFFA2D0B9),
+    onSecondary = Color(0xFF083727),
+    secondaryContainer = Color(0xFF234E3C),
+    onSecondaryContainer = Color(0xFFBDEDD4),
+    tertiary = Color(0xFFBDD152),
+    onTertiary = Color(0xFF2B3400),
+    tertiaryContainer = Color(0xFF404C00),
+    onTertiaryContainer = Color(0xFFD9ED6B),
+    error = Color(0xFFFFB4A1),
+    onError = Color(0xFF5F1603),
+    errorContainer = Color(0xFF7D2A13),
+    onErrorContainer = Color(0xFFFFDAD1),
+    background = Color(0xFF0B1511),
+    onBackground = Color(0xFFDCE8E0),
+    surface = Color(0xFF0B1511),
+    onSurface = Color(0xFFDCE8E0),
+    onSurfaceVariant = Color(0xFFA9BAB1),
+    surfaceVariant = Color(0xFF2B3933),
+    surfaceContainerLowest = Color(0xFF07100C),
+    surfaceContainerLow = Color(0xFF131E19),
+    surfaceContainer = Color(0xFF17231D),
+    surfaceContainerHigh = Color(0xFF212E27),
+    surfaceContainerHighest = Color(0xFF2B3933),
+    outline = Color(0xFF82948A),
+    outlineVariant = Color(0xFF35443C),
+)

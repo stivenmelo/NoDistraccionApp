@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">NoDistraccionApp</string>
+
+    <string name="servicio_descripcion">Mide cuánto tiempo seguido haces scroll en las apps que elijas y las bloquea al superar tu límite. No lee el contenido de la pantalla ni envía datos.</string>
+
+    <!-- Bloqueo -->
+    <string name="bloqueo_titulo">%1$s está en pausa</string>
+    <string name="bloqueo_cuenta">%1$02d:%2$02d</string>
+    <string name="bloqueo_cuenta_horas">%1$d:%2$02d:%3$02d</string>
+    <string name="bloqueo_mensaje">Llevabas un buen rato haciendo scroll.\nRespira, estírate o haz algo que te guste.</string>
+    <string name="diario_titulo">Cumpliste tu tiempo de hoy</string>
+    <string name="diario_mensaje">Ya usaste todo el tiempo diario que elegiste para %1$s.\nEstará disponible de nuevo mañana.</string>
+    <string name="bloqueo_salir">Salir de la app</string>
+
+    <!-- Permiso -->
+    <string name="permiso_titulo">Recupera tu tiempo</string>
+    <string name="permiso_detalle">Para frenar el scroll sin fin, NoDistraccionApp necesita el permiso de Accesibilidad.</string>
+    <string name="permiso_mide">Mide tu scroll</string>
+    <string name="permiso_mide_detalle">Solo en las apps que tú elijas.</string>
+    <string name="permiso_bloquea">Pone la app en pausa</string>
+    <string name="permiso_bloquea_detalle">Cuando superas el límite que definiste.</string>
+    <string name="permiso_privado">Es privada</string>
+    <string name="permiso_privado_detalle">No lee tu pantalla ni envía datos.</string>
+    <string name="permiso_ayuda">En la lista que se abrirá, busca NoDistraccionApp y actívala.</string>
+    <string name="permiso_activar">Activar permiso</string>
+    <string name="permiso_despues">Ahora no</string>
+
+    <!-- Inicio -->
+    <string name="inicio_titulo">Tu tiempo es tuyo</string>
+    <string name="estado_apagado">La protección está apagada</string>
+    <string name="estado_apagado_detalle">Activa el permiso para que podamos ayudarte.</string>
+    <string name="estado_sin_apps">Elige tus distracciones</string>
+    <string name="estado_sin_apps_detalle">Dinos qué apps te atrapan y las vigilaremos por ti.</string>
+    <string name="estado_activo">Protección activa</string>
+    <string name="estado_activo_detalle">Te frenamos tras %1$s de scroll seguido.</string>
+    <string name="elegir_apps">Elegir apps</string>
+    <string name="editar">Editar</string>
+    <string name="reglas_titulo">Tus reglas</string>
+    <string name="regla_scroll">Scroll permitido</string>
+    <string name="regla_scroll_detalle">Seguido, sin parar</string>
+    <string name="regla_bloqueo">Duración de la pausa</string>
+    <string name="regla_bloqueo_detalle">Hasta poder volver</string>
+    <string name="regla_bloqueo_ayuda">Al subirla, también se alargan las pausas activas.</string>
+    <string name="apps_titulo">Apps vigiladas</string>
+    <string name="app_bloqueada">En pausa, faltan %1$s</string>
+    <string name="app_cumplida">Tiempo de hoy cumplido</string>
+    <string name="app_uso_limite">%1$s de %2$s hoy</string>
+    <string name="app_uso">%1$s de uso hoy</string>
+    <string name="app_limite">Límite de %1$s al día</string>
+    <string name="app_sin_limite">Toca para poner un límite diario</string>
+    <string name="app_sesion">Scroll seguido: %1$s de %2$s</string>
+    <string name="app_manana">Desde mañana: %1$s al día</string>
+    <string name="app_manana_sin_limite">Desde mañana: sin límite</string>
+    <string name="estado_sin_uso">Falta un permiso</string>
+    <string name="estado_sin_uso_detalle">Activa el acceso a datos de uso para poder medir y cumplir tus límites diarios.</string>
+
+    <!-- Reglas de una app -->
+    <string name="limite_diario">Límite diario</string>
+    <string name="limite_diario_detalle">Al cumplirlo, se bloquea hasta mañana.</string>
+    <string name="frenar_scroll">Frenar el scroll</string>
+    <string name="frenar_scroll_detalle">Pone la app en pausa si deslizas sin parar.</string>
+    <string name="aviso_manana">Subir o quitar el límite se aplica desde mañana. Hoy sigue igual.</string>
+    <string name="aviso_superado">Ya usaste más que eso hoy. Si lo guardas, la app se bloqueará hasta mañana.</string>
+
+    <string name="xiaomi_titulo">Un último paso en tu Xiaomi</string>
+    <string name="xiaomi_detalle">Activa el inicio automático y pon la batería en \"Sin restricciones\". Así el sistema no apagará tu protección.</string>
+    <string name="xiaomi_boton">Abrir ajustes</string>
+    <string name="xiaomi_listo">Ya lo hice</string>
+
+    <!-- Selector de tiempo -->
+    <string name="segundos">%1$d s</string>
+    <string name="minutos">%1$d min</string>
+    <string name="horas">%1$d h</string>
+    <string name="horas_minutos">%1$d h %2$d min</string>
+    <string name="menos">Reducir tiempo</string>
+    <string name="mas">Aumentar tiempo</string>
+    <string name="listo">Listo</string>
+
+    <!-- Selector de apps -->
+    <string name="selector_titulo">¿Qué apps te distraen?</string>
+    <string name="buscar">Buscar app</string>
+    <string name="volver">Volver</string>
+    <string name="fija_limite">Tiene límite diario. Quítalo antes.</string>
+    <string name="fija_pausa">Está en pausa ahora</string>
+    <string name="sin_resultados">No encontramos esa app</string>
+    <!-- Navegación y estadísticas -->
+    <string name="pestana_inicio">Inicio</string>
+    <string name="pestana_estadisticas">Estadísticas</string>
+    <string name="estadisticas_titulo">Tu tiempo en pantalla</string>
+    <string name="escala_dia">Día</string>
+    <string name="escala_semana">Semana</string>
+    <string name="escala_mes">Mes</string>
+    <string name="periodo_anterior">Período anterior</string>
+    <string name="periodo_siguiente">Período siguiente</string>
+    <string name="periodo_hoy">Hoy, %1$s</string>
+    <string name="periodo_ayer">Ayer, %1$s</string>
+    <string name="filtro_todas">Todas las apps</string>
+    <string name="filtro_vigiladas">Vigiladas</string>
+    <string name="tiempo_pantalla">Tiempo en pantalla</string>
+    <string name="promedio_diario">%1$s al día de promedio</string>
+    <string name="cambio_menos">%1$s menos %2$s</string>
+    <string name="cambio_mas">%1$s más %2$s</string>
+    <string name="cambio_igual">Igual %1$s</string>
+    <string name="contra_ayer">que ayer a esta hora</string>
+    <string name="contra_dia">que el día anterior</string>
+    <string name="contra_semana">al día que la semana anterior</string>
+    <string name="contra_mes">al día que el mes anterior</string>
+    <string name="sin_comparacion">Aún no hay datos anteriores para comparar.</string>
+    <string name="grafica_pico">Mayor uso</string>
+    <string name="grafica_pico_valor">%1$s · %2$s</string>
+    <string name="grafica_sin_uso">Sin uso registrado</string>
+    <string name="grafica_sin_datos">Sin datos</string>
+    <string name="por_horas">Tu día promedio</string>
+    <string name="mas_usadas">Apps más usadas</string>
+    <string name="ver_todas">Ver todas (%1$d)</string>
+    <string name="ver_menos">Ver menos</string>
+    <string name="otras_apps">Otras apps y sistema</string>
+    <string name="porcentaje">%1$d %%</string>
+    <string name="menos_de_un_minuto">&lt; 1 min</string>
+    <string name="historial_nota">Historial desde el %1$s. Se guarda solo en tu celular.</string>
+    <string name="estadisticas_permiso">Descubre en qué se va tu tiempo</string>
+    <string name="estadisticas_permiso_detalle">Activa el acceso a datos de uso para ver tu tiempo en pantalla y tus apps más usadas.</string>
+</resources>
