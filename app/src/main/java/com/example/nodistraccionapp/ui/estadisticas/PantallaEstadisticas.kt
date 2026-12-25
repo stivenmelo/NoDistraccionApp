@@ -5,6 +5,7 @@ import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +41,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -71,6 +73,7 @@ import com.example.nodistraccionapp.ui.datosEnVivo
 import com.example.nodistraccionapp.ui.formaDeGrupo
 import com.example.nodistraccionapp.ui.paquetesDeInicio
 import com.example.nodistraccionapp.ui.textoUsado
+import com.example.nodistraccionapp.ui.textoUso
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -78,7 +81,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private val ESPANOL = Locale.forLanguageTag("es")
-private const val APPS_RESUMEN = 6
+private const val APPS_RESUMEN = APPS_CON_COLOR
 
 /** Agrupa lo que no tiene icono en el inicio: llamadas en curso, avisos del sistema, apps borradas… */
 private const val OTRAS = ""
@@ -121,6 +124,17 @@ fun PantallaEstadisticas(
                 }
             }
         }
+    }
+
+    val oscuro = isSystemInDarkTheme()
+    val paleta = remember { ColoresApps(context) }
+    val otras = stringResource(R.string.otras)
+    val series = remember(resumen, porPaquete, oscuro, otras) {
+        val conColor = resumen?.apps.orEmpty().map { it.paquete }.filter { it != OTRAS }.take(APPS_CON_COLOR)
+        val colores = paleta.de(conColor, oscuro)
+        val propias = conColor.map { Serie(it, porPaquete[it]?.nombre ?: it, colores.getValue(it)) }
+        if (resumen != null && resumen.apps.size > propias.size) propias + Serie(null, otras, colorOtras(oscuro))
+        else propias
     }
 
     LazyColumn(
@@ -174,13 +188,15 @@ fun PantallaEstadisticas(
         item { TarjetaTotal(e, visto, hoy) }
         item {
             Tarjeta(Modifier.padding(top = 12.dp)) {
-                GraficaBarras(
+                GraficaApps(
                     valores = e.barras,
+                    series = series,
                     nombre = { i ->
                         if (visto.escala == Escala.DIA) nombreHora(i)
                         else fecha(Dia.sumar(visto.inicio, i), "EEEE d")
                     },
                     marca = { i -> marcaDe(visto.escala, i) },
+                    conAnillo = true,
                     modifier = Modifier.padding(20.dp),
                 )
             }
@@ -189,10 +205,12 @@ fun PantallaEstadisticas(
             item { Seccion(stringResource(R.string.por_horas)) }
             item {
                 Tarjeta {
-                    GraficaBarras(
+                    GraficaApps(
                         valores = e.porHora,
+                        series = series,
                         nombre = ::nombreHora,
                         marca = { i -> marcaDe(Escala.DIA, i) },
+                        conAnillo = false,
                         modifier = Modifier.padding(20.dp),
                     )
                 }
@@ -221,6 +239,7 @@ fun PantallaEstadisticas(
                     total = visibles.size,
                     parte = uso.ms.toFloat() / e.totalMs,
                     relativo = uso.ms.toFloat() / e.apps.first().ms,
+                    color = series.find { it.paquete == uso.paquete }?.color ?: colorOtras(oscuro),
                     alPulsar = if (app?.vigilable == true) ({ abierta = uso.paquete }) else null,
                 )
             }
@@ -384,6 +403,7 @@ private fun FilaUsoApp(
     total: Int,
     parte: Float,
     relativo: Float,
+    color: Color,
     alPulsar: (() -> Unit)?,
 ) {
     val colores = MaterialTheme.colorScheme
@@ -406,7 +426,7 @@ private fun FilaUsoApp(
                         style = MaterialTheme.typography.titleMediumEmphasized,
                     )
                     Text(
-                        if (uso.ms < 60_000) stringResource(R.string.menos_de_un_minuto) else textoUsado(uso.ms),
+                        textoUso(uso.ms),
                         style = MaterialTheme.typography.titleMediumEmphasized,
                     )
                 }
@@ -420,7 +440,7 @@ private fun FilaUsoApp(
                             Modifier
                                 .fillMaxWidth(relativo.coerceIn(0.02f, 1f))
                                 .height(8.dp)
-                                .background(colores.primary, CircleShape)
+                                .background(color, CircleShape)
                         )
                     }
                     Text(

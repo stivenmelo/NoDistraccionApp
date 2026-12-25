@@ -9,6 +9,7 @@ private val base = Typography()
 val Typography = base.copy(
     displayMediumEmphasized = base.displayMediumEmphasized.copy(fontWeight = FontWeight.ExtraBold),
     displaySmallEmphasized = base.displaySmallEmphasized.copy(fontWeight = FontWeight.ExtraBold),
+    headlineLargeEmphasized = base.headlineLargeEmphasized.copy(fontWeight = FontWeight.Bold),
     headlineMediumEmphasized = base.headlineMediumEmphasized.copy(fontWeight = FontWeight.Bold),
     headlineSmallEmphasized = base.headlineSmallEmphasized.copy(fontWeight = FontWeight.Bold),
     titleLargeEmphasized = base.titleLargeEmphasized.copy(fontWeight = FontWeight.Bold),

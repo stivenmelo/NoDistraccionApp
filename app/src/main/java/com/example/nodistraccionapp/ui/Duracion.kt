@@ -22,3 +22,8 @@ fun textoRestante(ms: Long): String {
 /** Tiempo ya usado, redondeado hacia abajo para no anunciar el límite antes de cumplirlo. */
 @Composable
 fun textoUsado(ms: Long): String = textoMinutos((ms / 60_000).toInt())
+
+/** Como [textoUsado], pero sin mostrar "0 min" cuando sí hubo uso. */
+@Composable
+fun textoUso(ms: Long): String =
+    if (ms in 1 until 60_000) stringResource(R.string.menos_de_un_minuto) else textoUsado(ms)

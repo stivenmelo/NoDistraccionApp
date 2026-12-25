@@ -51,7 +51,7 @@ class EstadisticasTest {
         assertEquals(45 * min, e.totalMs)
         assertEquals(-5 * min, e.cambioMs) // Ayer a las 10:30 llevaba 30 + 20.
         assertEquals(listOf(UsoApp("b", 25 * min), UsoApp("a", 20 * min)), e.apps)
-        assertEquals(20 * min, e.barras[9])
+        assertEquals(mapOf("a" to 20 * min), e.barras[9])
         assertNull(e.barras[11]) // Aún no llega.
     }
 
@@ -67,7 +67,10 @@ class EstadisticasTest {
         assertEquals(70 * min, e.totalMs)
         assertEquals(30 * min, e.promedioMs) // (60 + 0) / 2: hoy no ha terminado.
         assertEquals(-60 * min, e.cambioMs)
-        assertEquals(listOf(60 * min, 0L, null, 10 * min, null, null, null), e.barras)
+        assertEquals(
+            listOf(mapOf("a" to 60 * min), emptyMap<String, Long>(), null, mapOf("a" to 10 * min), null, null, null),
+            e.barras,
+        )
     }
 
     @Test
@@ -76,5 +79,20 @@ class EstadisticasTest {
         assertNull(e.cambioMs)
         assertEquals(0L, e.totalMs)
         assertEquals(31, e.barras.size)
+    }
+
+    @Test
+    fun `cada barra separa el uso por app y la media por hora tambien`() {
+        val filas = listOf(
+            FilaUso(20261221, 8, "a", 60 * min),
+            FilaUso(20261221, 9, "a", 10 * min),
+            FilaUso(20261221, 8, "b", 20 * min),
+            FilaUso(20261222, 8, "b", 40 * min),
+        )
+        val e = calcularEstadisticas(
+            Periodo.de(Escala.SEMANA, hoy), filas, setOf(20261221, 20261222), hoy, ahora = 600
+        )
+        assertEquals(mapOf("a" to 70 * min, "b" to 20 * min), e.barras[0])
+        assertEquals(mapOf("a" to 30 * min, "b" to 30 * min), e.porHora[8])
     }
 }

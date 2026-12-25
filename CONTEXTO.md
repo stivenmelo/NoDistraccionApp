@@ -21,8 +21,8 @@ La interfaz está solo en español.
 | Límite diario | Por app. Al cumplirlo, bloqueo hasta mañana. **Sin prórrogas.** |
 | Aflojar reglas | Subir o quitar un límite diario se aplica desde mañana. Endurecer es inmediato. |
 | Quitar apps de la lista | No se puede si están en pausa o tienen límite diario. |
-| Bloqueo del dispositivo | Manual y programado, sin salida de emergencia. Permitidas: llamadas, mensajería, utilidades y una lista propia. *Pendiente.* |
-| Estadísticas | Todas las apps, con filtro de vigiladas. Día, semana de lunes a domingo y mes de calendario. Uso por horas, promedio y comparación. |
+| Bloqueo del dispositivo | Manual y programado, sin salida de emergencia. Permitidas: llamadas, mensajería, utilidades y una lista propia. *Aplazado: no empezarlo sin que se pida.* |
+| Estadísticas | Todas las apps, con filtro de vigiladas. Día, semana de lunes a domingo y mes de calendario. Uso por horas, promedio y comparación. Gráficas separadas por app, en barras apiladas o en anillo. |
 | Motivación | Estadísticas (hechas), rachas y metas (*pendiente*). |
 | Estilo | Material 3 Expressive con paleta verde propia. No usa los colores del fondo de pantalla. |
 
@@ -38,7 +38,7 @@ Regla general: no añadir salidas fáciles ni alternativas más suaves sin consu
 - Petición de permisos y diseño Expressive en claro y oscuro.
 
 **Pendiente**
-1. Bloqueo del dispositivo completo, manual y programado.
+1. Bloqueo del dispositivo completo, manual y programado. **Aplazado por ahora.**
 2. Protección estricta (ver sección 7).
 3. Espera de 24 h también para aflojar las reglas de scroll. Hoy esos cambios son inmediatos.
 4. Rachas y metas.
@@ -67,6 +67,8 @@ Estadísticas. Detalles que conviene recordar:
 - Al instalar solo se recupera lo que Android aún conserve (unos días). Los meses anteriores no existen.
 - El primer día recuperado se descarta por estar incompleto.
 - No cuentan las pantallas de inicio ni la interfaz del sistema. Lo que no tiene icono va a "Otras apps y sistema".
+- Las 6 apps más usadas llevan color; el resto va a "Otras" en gris. El color de cada app se recuerda en las
+  preferencias `colores_apps`, para que no cambie entre fechas ni filtros.
 - Hoy se compara con ayer **a la misma hora**; semanas y meses, por promedio diario de días terminados.
 
 ## 5. Estructura
@@ -82,10 +84,11 @@ Estadísticas. Detalles que conviene recordar:
 | `bloqueo/MedidorUso` | Lectura de eventos de uso del sistema |
 | `bloqueo/Diagnostico` | Última lectura de scroll por app, en memoria |
 | `estadisticas/Periodo`, `Estadisticas` | Períodos y cálculos |
+| `estadisticas/Colores` | Reparto de colores entre apps |
 | `estadisticas/HistorialUso` | Base de datos `historial_uso.db` |
 | `ui/PantallaPrincipal` | Navegación y permisos |
 | `ui/Inicio`, `TarjetaApp`, `HojaApp`, `SelectorApps`, `SelectorTiempo`, `PantallaPermiso` | Pantallas |
-| `ui/estadisticas/` | Pantalla de estadísticas y gráfica de barras |
+| `ui/estadisticas/` | Pantalla de estadísticas, barras apiladas, anillo y colores de las series |
 | `ui/Componentes`, `Duracion`, `theme/` | Piezas compartidas, textos de tiempo y tema |
 
 Las pruebas unitarias están en `app/src/test` y cubren la lógica sin interfaz.
@@ -101,6 +104,7 @@ Las pruebas unitarias están en `app/src/test` y cubren la lógica sin interfaz.
 - Material 3 **1.5.0** está fijado aparte del BOM: trae Expressive y compila con el SDK 37.0.
   Compose 1.13 ya exige el SDK 37.1.
 - Código, comentarios y textos en español. Los textos visibles van en `strings.xml`.
+- Repositorio público: https://github.com/stivenmelo/NoDistraccionApp. No subir claves ni datos personales.
 - Sin dependencias de red: ningún dato sale del celular.
 - `java.time` no se usa porque `minSdk` es 24; los días son enteros `AAAAMMDD` (`Dia`).
 

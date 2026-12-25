@@ -36,10 +36,10 @@ data class Estadisticas(
     val promedioMs: Long,
     /** Diferencia con el período anterior, comparando cosas equivalentes. Null si no hay con qué comparar. */
     val cambioMs: Long?,
-    /** Una barra por hora (día) o por día (semana y mes). Null donde no hay datos. */
-    val barras: List<Long?>,
-    /** Media de cada hora del día en los días con datos. */
-    val porHora: List<Long>,
+    /** Uso de cada app por hora (día) o por día (semana y mes). Null donde no hay datos. */
+    val barras: List<Map<String, Long>?>,
+    /** Media de cada app en cada hora del día, en los días con datos. */
+    val porHora: List<Map<String, Long>>,
     /** De más a menos usada. */
     val apps: List<UsoApp>,
 )
@@ -72,8 +72,8 @@ fun calcularEstadisticas(
             propias.sumOf { it.ms } - filas.filter { it.dia == previo.inicio }.sumOf { hastaMinuto(it, ahora) }
         else -> media(terminados)?.minus(mediaPrevia)
     }
-    val horas = LongArray(24)
-    propias.forEach { horas[it.hora] += it.ms }
+    val horas = List(24) { hora -> propias.filter { it.hora == hora }.porApp() }
+    val usoPorDia = propias.groupBy { it.dia }.mapValues { (_, f) -> f.porApp() }
 
     return Estadisticas(
         totalMs = propias.sumOf { it.ms },
@@ -82,13 +82,16 @@ fun calcularEstadisticas(
         barras = if (periodo.escala == Escala.DIA) {
             List(24) { hora -> horas[hora].takeIf { dias.isNotEmpty() && (periodo.inicio < hoy || hora <= ahora / 60) } }
         } else {
-            periodo.dias.map { dia -> if (dia in diasConDatos) porDia[dia] ?: 0 else null }
+            periodo.dias.map { dia -> if (dia in diasConDatos) usoPorDia[dia].orEmpty() else null }
         },
-        porHora = horas.map { it / dias.size.coerceAtLeast(1) },
-        apps = propias.groupBy { it.paquete }.map { (paquete, f) -> UsoApp(paquete, f.sumOf { it.ms }) }
+        porHora = horas.map { hora -> hora.mapValues { it.value / dias.size.coerceAtLeast(1) } },
+        apps = propias.porApp().map { (paquete, ms) -> UsoApp(paquete, ms) }
             .sortedByDescending { it.ms },
     )
 }
+
+private fun List<FilaUso>.porApp(): Map<String, Long> =
+    groupBy { it.paquete }.mapValues { (_, f) -> f.sumOf { it.ms } }
 
 /** Parte de la fila anterior a [minuto]; dentro de la hora en curso se reparte en proporción. */
 private fun hastaMinuto(fila: FilaUso, minuto: Int): Long = when {

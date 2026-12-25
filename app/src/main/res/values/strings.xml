@@ -120,4 +120,10 @@
     <string name="historial_nota">Historial desde el %1$s. Se guarda solo en tu celular.</string>
     <string name="estadisticas_permiso">Descubre en qué se va tu tiempo</string>
     <string name="estadisticas_permiso_detalle">Activa el acceso a datos de uso para ver tu tiempo en pantalla y tus apps más usadas.</string>
+    <string name="vista_barras">Ver en barras</string>
+    <string name="vista_anillo">Ver en anillo</string>
+    <string name="mas_usada">Más usada</string>
+    <string name="grafica_parte">%1$s · %2$d %%</string>
+    <string name="total">Total</string>
+    <string name="otras">Otras</string>
 </resources>
